@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tengo algo que decirte...</title>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            font-family: 'Patrick Hand', cursive;
+            overflow: hidden;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* -------- INTRO -------- */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            z-index: 300;
+        }
+
+        .intro-text {
+            font-size: 3rem;
+            color: #333;
+            animation: latido 2s infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* -------- PREGUNTA -------- */
+        #main-content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .question-marks {
+            font-size: 5rem;
+            color: #ff4d4d;
+            margin: 10px 0;
+        }
+
+        .buttons-area {
+            display: flex;
+            gap: 60px;
+            margin-top: 20px;
+            min-height: 120px;
+        }
+
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 100px;
+        }
+
+        .checkbox-box {
+            width: 50px;
+            height: 50px;
+            border: 4px solid black;
+            margin-bottom: 5px;
+        }
+
+        .label {
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+
+        #no-container {
+            transition: all 0.15s ease-out;
+            z-index: 1000;
+        }
+
+        /* -------- ÉXITO -------- */
+        #success-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: white;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .final-text {
+            font-size: 3.2rem;
+            color: #ff4d4d;
+            line-height: 1.2;
+        }
+
+        .final-message {
+            display: block;
+            font-size: 2.2rem;
+            color: #333;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+
+        .final-footer {
+            margin-top: 25px;
+            font-size: 1.8rem;
+            color: #555;
+            opacity: 0;
+            animation: firmaFade 1.5s ease forwards;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes firmaFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 0.95; transform: translateY(0); }
+        }
+
+        /* Corazones */
+        .heart {
+            position: absolute;
+            font-size: 40px;
+            display: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro -->
+    <div id="intro-screen" onclick="mostrarPregunta()">
+        <h1 class="intro-text">Hola, tengo algo que decirte...<br><br>Toca la pantalla</h1>
+    </div>
+
+    <!-- Corazones -->
+    <div class="heart" style="top:10%; left:10%">❤️</div>
+    <div class="heart" style="top:5%; left:45%">❤️</div>
+    <div class="heart" style="top:15%; right:15%">❤️</div>
+    <div class="heart" style="bottom:10%; left:20%">❤️</div>
+    <div class="heart" style="bottom:15%; right:10%">❤️</div>
+
+    <!-- Pregunta -->
+    <div id="main-content">
+        <h1>¿QUIERES SER MI<br>SAN VALENTÍN?</h1>
+        <div class="question-marks">???</div>
+
+        <div class="buttons-area">
+            <div class="option" onclick="ganaste()">
+                <div class="checkbox-box"></div>
+                <div class="label">SI</div>
+            </div>
+
+            <div class="option" id="no-container">
+                <div class="checkbox-box"></div>
+                <div class="label">NO</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Éxito -->
+    <div id="success-screen">
+        <h2 class="final-text">
+            Gracias por decir que sí, mi vida ❤️
+            <span class="final-message">
+                Esto no es solo por hoy,<br>
+                ni por este año.<br>
+                Es una promesa de amarte<br>
+                <strong>todos los días de mi vida.</strong><br><br>
+                Te amoo. ♾️💕
+            </span>
+        </h2>
+
+        <p class="final-footer">
+            Con amor,<br>
+            <strong>Zeus</strong> ❤️
+        </p>
+    </div>
+
+    <script>
+        function mostrarPregunta() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'flex';
+            document.querySelectorAll('.heart').forEach(h => h.style.display = 'block');
+        }
+
+        const noBtn = document.getElementById('no-container');
+        function moverBoton() {
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+            noBtn.style.top = Math.random() * (window.innerHeight - 150) + 'px';
+        }
+        noBtn.addEventListener('mouseenter', moverBoton);
+        noBtn.addEventListener('touchstart', e => { e.preventDefault(); moverBoton(); });
+
+        function ganaste() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'flex';
+            lanzarConfeti();
+        }
+
+        function lanzarConfeti() {
+            const script = document.createElement('script');
+            script.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
+            script.onload = () => {
+                confetti({
+                    particleCount: 200,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            };
+            document.body.appendChild(script);
+        }
+    </script>
+
+</body>
+</html>
